@@ -1,0 +1,58 @@
+
+name: Build audiovisual documentation
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build documentation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install Pandoc
+        uses: r-lib/actions/setup-pandoc@v2
+        with:
+          pandoc-version: "3.14"
+
+      - name: Check installed tools
+        run: |
+          python --version
+          pandoc --version
+          make --version
+
+      - name: Check project
+        run: make check
+
+      - name: Build HTML website
+        run: make all
+
+      - name: Build Word document
+        run: make docx
+
+      - name: Upload generated documentation
+        uses: actions/upload-artifact@v7
+        with:
+          name: audiovisual-documentation
+          path: |
+            build/site/
+            build/Аудиовизуальные_документы_Иванов.docx
+          if-no-files-found: error
+          retention-days: 14
