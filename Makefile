@@ -4,7 +4,7 @@ BUILDER = $(PYTHON) scripts/build.py
 .PHONY: all docx html pdf check clean
 
 # Основной результат: статический HTML-сайт (не требует LaTeX).
-all: html
+all: docx html
 
 docx:
 	$(BUILDER) docx

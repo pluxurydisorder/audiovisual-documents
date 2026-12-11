@@ -1,0 +1,8 @@
+# Порядок глав итогового документа. Переставляйте строки, а не переименовывайте файлы.
+01-introduction.md
+02-concept-and-classification.md
+03-formats-and-digitization.md
+04-metadata-and-description.md
+05-long-term-preservation.md
+06-use-and-legal-framework.md
+07-conclusion.md
