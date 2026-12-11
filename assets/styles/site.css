@@ -1,31 +1,34 @@
-/* Единный шрифт и абзацное оформление для HTML-версии. */
+/* Единое оформление HTML-версии документа: Times New Roman, 14 пт. */
 :root { color-scheme: light; --ink:#1f2937; --muted:#5b6472; --line:#d8dee8; --accent:#234e70; --paper:#ffffff; --soft:#f4f7fa; }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; font-family: "Times New Roman", Times, serif; font-size: 14pt; font-style: normal; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-size: 14pt; line-height: 1.5; }
 main { max-width: 980px; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
 p { text-align: justify; text-indent: 1.25cm; margin: 0 0 .65em; }
-h1,h2,h3,h4 { font-family: "Times New Roman", Times, serif; line-height: 1.25; color: #172b3a; text-indent: 0; }
+h1,h2,h3,h4 { font-family: "Times New Roman", Times, serif; font-size: 14pt; line-height: 1.25; color: #172b3a; text-indent: 1.25cm; font-style: normal; }
 h1 { border-bottom: 2px solid var(--line); padding-bottom: .6rem; }
 h2 { margin-top: 2.2rem; }
-#TOC { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 1.2rem 1.6rem; margin: 1.5rem 0 2.5rem; font-family: "Times New Roman", Times, serif; }
-#TOC p, #TOC li { text-indent: 0; }
-#TOC ul { margin: .4rem 0; }
+#TOC { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 1.2rem 1.6rem; margin: 1.5rem 0 2.5rem; font-family: "Times New Roman", Times, serif; font-size: 14pt; text-align: justify; }
+#TOC h1, #TOC h2, #TOC h3, #TOC p, #TOC li, #TOC a { font-size: 14pt; text-indent: 0; font-style: normal; text-align: justify; }
+#TOC #toc-title { text-indent: 1.25cm; text-align: justify; }
+#TOC ul { margin: .4rem 0; padding-left: 0; list-style-position: inside; }
 #TOC a, a { color: var(--accent); text-decoration-thickness: .08em; text-underline-offset: .15em; }
 figure { margin: 1.2rem auto; text-align: center; text-indent: 0; }
 figure p { text-indent: 0; text-align: center; }
 figure img { max-width: 100%; height: auto; }
-figcaption { color: var(--muted); font-size: 10pt; text-indent: 0; text-align: center; }
+figcaption { color: var(--ink); font-size: 14pt; font-style: normal; text-indent: 0; text-align: center; }
 .table, table { border-collapse: collapse; width: 100%; margin: 1.2rem 0 2rem; display: block; overflow-x: auto; text-indent: 0; }
-table p, td p, th p { text-indent: 0; margin: 0; }
+table p, td p, th p { text-indent: 0; text-align: left; margin: 0; }
+.table-caption p { text-indent: 0; text-align: left; margin: .6rem 0 .25rem; font-size: 14pt; font-style: normal; }
 th,td { border: 1px solid var(--line); padding: .55rem .7rem; text-align: left; vertical-align: top; }
 th { background: var(--soft); }
-.caption, .table-caption { text-indent: 0; margin: .6rem 0 .25rem; }
+caption, .caption, .table-caption { text-indent: 0; margin: .6rem 0 .25rem; font-size: 14pt; font-style: normal; text-align: left; }
 .equation { position: relative; text-align: center; text-indent: 0; margin: 1rem 0; min-height: 1.5em; }
 .equation p { text-align: center; text-indent: 0; margin: 0; }
 .equation p:last-child { position: absolute; right: 0; top: 0; text-align: right; }
 blockquote { margin: 1.5rem 0; padding: .3rem 1rem; border-left: 4px solid var(--accent); color: var(--muted); }
 .math { overflow-x: auto; }
-#refs { font-size: 12pt; }
+#refs { font-size: 14pt; }
 #refs p { text-indent: 0; }
-@media print { main { max-width: none; } a { color: inherit; } }
+em, i { font-style: normal; }
+@media print { main { max-width: none; } a { color: inherit; } .new-page-section { break-before: page; page-break-before: always; } }
